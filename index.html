@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Operations KPI Reform — Typical US Payments Operator</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --border: #e2e8f0;
+      --badge-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .banner {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent-dark);
+      border: 1px solid #bfdbfe;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      margin: 0.25rem 0 1rem;
+    }
+    .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      margin: 0 0 0.5rem;
+      color: var(--accent-dark);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .source-note {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="banner">Typical US Payments Operator · Leadership Decision Brief</span>
+    <h1>Stop Rewarding Fast Non-Relief Closures on High-Harm Payment Disputes</h1>
+    <p class="lead">
+      Prepared for the <strong>Executive Risk &amp; Operations Committee</strong> of a <strong>typical (unnamed) US digital-wallet and money-transfer operator</strong>: replacing frontline agents' inferred average-handling-time closure target with a substantive-resolution and escalation-quality metric.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="app.html">Open Live Decision View &amp; Escalation Route →</a>
+      <a class="btn-secondary" href="app.html#voice-route">Submit Simulated Dispute Appeal</a>
+    </div>
+
+    <section class="grid" aria-label="Three sourced evidence claims">
+      <article class="card">
+        <h2>1. High-Harm Disputes Drive Over Half of Untimely Responses</h2>
+        <p>
+          In the 2025 CFPB complaint export (84,619 rows across US money-transfer, wallet, and virtual-currency firms), high-harm issues represent 23.61% of volume (19,975 rows) yet account for 51.75% of all untimely responses (532 of 1,028), while 90.89% close with explanation only.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>2. Wallet Fund-Access Freezes Show the Sharpest Timeliness Gap</h2>
+        <p>
+          Among 3,038 complaints for trouble accessing funds in a mobile or digital wallet, untimely responses reach 3.95% (more than 5x the 0.77% rate for non-high-harm issues), and 86.27% close with explanation only rather than recorded relief.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>3. Template Macros Without Investigation Draw Enforcement Risk</h2>
+        <p>
+          CFPB Consent Order <em>In the Matter of Block, Inc.</em> (File No. 2025-CFPB-0001, 16 Jan 2025, para. 26) found that "pushback" macros closed cases even when the firm failed to address the consumer's issue—demonstrating why queue-clearing metrics must be paired with quality gates.
+        </p>
+      </article>
+    </section>
+
+    <div class="source-note">
+      <strong>Scope &amp; Transparency Notice:</strong> This firm is framed as a <strong>typical</strong> (unnamed) US digital-wallet and money-transfer operator. Quantitative figures come from the public CFPB Consumer Complaint Database export (<code>complaints-2026-12-08_20_02.csv</code>, 84,619 rows × 15 columns, 2025-01-01 to 2025-12-31) across US industry firms, not internal company records. Frontline average-handling-time pressure is explicitly labelled as an <strong>inferred</strong> operational mechanism.
+    </div>
+
+    <footer>
+      <a href="app.html">Decision View (app.html)</a> · Data summary loaded from <code>summary.json</code>
+    </footer>
+  </main>
+</body>
+</html>
