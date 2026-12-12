@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision View — Head of Customer Operations (Typical US Payments Firm)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --border: #cbd5e1;
+      --success: #047857;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+    h1 { font-size: clamp(1.4rem, 3.5vw, 2rem); margin: 0.2rem 0 0.6rem; }
+    h2 { font-size: 1.2rem; margin: 0 0 0.65rem; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .nav-link { display: inline-block; margin-top: 0.75rem; color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+
+    .decision-box {
+      background: var(--surface);
+      border-left: 5px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .hidden-fig {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .big-num {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 800;
+      color: #b45309;
+      line-height: 1.15;
+      margin: 0.35rem 0;
+    }
+    .working {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+    select, input, textarea, button {
+      font: inherit;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1e3a8a; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f8fafc; font-weight: 700; }
+    .tag-inferred {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .tag-observed {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 0.25rem; }
+    .trace-card {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      font-size: 0.9rem;
+    }
+    .status-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.6rem 0;
+    }
+    .step {
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .step.active { background: var(--success); color: #ffffff; border-color: var(--success); }
+    .muted-note { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="pill">Typical Firm · Head of Customer Operations Decision View</span>
+      <h1>Dispute Resolution KPI &amp; Escalation Quality Dashboard</h1>
+      <p class="sub">
+        Decision owner: <strong>Head of Customer Operations</strong> at a <strong>typical (unnamed) US digital-wallet and money-transfer operator</strong>. Reads pre-aggregated summary data (<code>summary.json</code>) computed from the 2025 CFPB industry complaint dataset.
+      </p>
+      <a class="nav-link" href="index.html">← Back to Executive Summary (index.html)</a>
+    </header>
+
+    <section class="decision-box" aria-labelledby="decision-heading">
+      <h2 id="decision-heading">Recommended Leadership Decision</h2>
+      <p>
+        <strong>Replace frontline agents' <span class="tag-inferred">inferred</span> average-handling-time (AHT) closure target</strong> on high-harm disputes (<code>Unauthorized transactions or other transaction problem</code>, <code>Fraud or scam</code>, <code>Trouble accessing funds in your mobile or digital wallet</code>) and <code>Older American</code> / <code>Servicemember</code> tagged cases with a <strong>Substantive-Resolution &amp; Escalation-Quality Metric</strong>:
+      </p>
+      <ul>
+        <li><strong>Formula:</strong> <code>(Verified Substantive Closures with Specific Evidence or Appropriate Relief + Validated Escalations Accepted on First Pass) / Total High-Harm &amp; Tagged Cases Handled</code>.</li>
+        <li><strong>Anti-Gaming Guardrails:</strong> Independent QA random audit sample (10% of relieved closures to prevent unearned payouts) + Escalation Lead acceptance gate (rejects premature ticket dumping back to frontline queue).</li>
+        <li><strong>Reversal Trigger:</strong> Reverse or recalibrate if substantive resolution fails to rise after 60 days or statutory Regulation E / CFPB SLA breaches exceed baseline.</li>
+      </ul>
+    </section>
+
+    <section class="hidden-fig" aria-labelledby="hidden-heading">
+      <span class="tag-observed">Observed in CFPB Industry Data</span>
+      <h2 id="hidden-heading">The Hidden Figure Behind the 98.79% Headline Timely Rate</h2>
+      <div class="big-num" id="hidden-headline">90.89% closed with explanation only (18,156 / 19,975 high-harm cases)</div>
+      <p>
+        Headline reporting shows <strong>98.79%</strong> timely responses across all 84,619 complaints (83,591 timely). That single average hides two operational failures from customers and frontline agents: <strong>(1)</strong> high-harm issues suffer a <strong>2.66% untimely rate</strong> (532 of 19,975 — over 3.4× the 0.77% rate on other issues, accounting for 51.75% of all untimely cases), and <strong>(2)</strong> <strong>90.89%</strong> of high-harm disputes and <strong>87.00%</strong> of <code>Older American</code> tagged rows (2,027 of 2,330) close with explanation only rather than recorded relief.
+      </p>
+      <div class="working" id="working-box">
+        <strong>Show Your Working:</strong><br />
+        • <strong>Source file:</strong> <code>complaints-2026-12-08_20_02.csv</code> (CFPB Consumer Complaint Database, downloaded 2026-12-08, 84,619 rows × 15 columns, 2025-01-01 to 2025-12-31).<br />
+        • <strong>Exact filter:</strong> <code>Issue IN ['Unauthorized transactions or other transaction problem', 'Fraud or scam', 'Trouble accessing funds in your mobile or digital wallet']</code> AND <code>Company response to consumer == 'Closed with explanation'</code>.<br />
+        • <strong>Proxy &amp; data limits:</strong> "Closed with explanation" is used as an observed proxy for non-relief closure (narrative text is absent from this 15-column export); "Older American" (2,330 rows) and "Servicemember" (4,653 rows) come directly from <code>Tags</code>. CFPB lacks consumer IDs, so one person may file multiple complaints.
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="explorer-heading">
+      <h2 id="explorer-heading">Segment Breakdown (Pre-Aggregated from Full 84,619-Row Dataset)</h2>
+      <div class="controls">
+        <label for="slice-select" style="margin:0;">View slice:</label>
+        <select id="slice-select">
+          <option value="by_harm_tier">High-Harm vs. All Other Issues</option>
+          <option value="by_high_harm_issue">Three High-Harm Issues (Detailed)</option>
+          <option value="by_tag">Consumer Tags (Older American / Servicemember)</option>
+          <option value="privacy_test_slices">Privacy Suppression Test (&lt;3 Records)</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Segment / Filter</th>
+              <th>Complaints (n)</th>
+              <th>Timely %</th>
+              <th>Untimely (n)</th>
+              <th>Closed w/ Explanation %</th>
+              <th>Any Relief %</th>
+            </tr>
+          </thead>
+          <tbody id="slice-tbody">
+            <tr><td colspan="6">Loading summary.json...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted-note" style="margin-top:0.75rem;">
+        <strong>Privacy Guardrail:</strong> Any subgroup slice with <code>n &lt; 3</code> records is suppressed and never displayed. No raw consumer narratives are stored or rendered.
+      </p>
+    </section>
+
+    <section class="panel" id="voice-route" aria-labelledby="voice-heading">
+      <span class="pill">Simulated Voice Route · Prototype</span>
+      <h2 id="voice-heading">Least-Powerful Stakeholder Escalation &amp; Traceable Appeal Route</h2>
+      <p class="sub">
+        <strong>Who is least powerful:</strong> Consumers (including older or service-connected users) whose high-harm dispute was closed with explanation only and no relief.
+      </p>
+      <p class="sub" style="margin-top:0.4rem;">
+        <strong>Why Escalation Lead + Head of Customer Operations see each concern (bypassing the agent's own team lead):</strong> Under legacy speed KPIs, an agent's immediate team lead is evaluated on the same queue-clearance metrics and has a local incentive to defend fast closures. Routing appeals directly to the independent <strong>Escalation Lead</strong> (for case re-investigation) and <strong>Head of Customer Operations</strong> (for systemic KPI governance) removes local target-protection bias.
+      </p>
+
+      <form class="form-grid" id="appeal-form">
+        <div>
+          <label for="dispute-type">High-Harm Issue Category</label>
+          <select id="dispute-type" required>
+            <option value="Unauthorized transactions or other transaction problem">Unauthorized transactions or other transaction problem</option>
+            <option value="Trouble accessing funds in your mobile or digital wallet">Trouble accessing funds in your mobile or digital wallet</option>
+            <option value="Fraud or scam">Fraud or scam</option>
+          </select>
+        </div>
+        <div>
+          <label for="tag-flag">Optional Tag Context</label>
+          <select id="tag-flag">
+            <option value="None">No special tag</option>
+            <option value="Older American">Older American</option>
+            <option value="Servicemember">Servicemember</option>
+          </select>
+        </div>
+        <div>
+          <label for="appeal-note">Why the initial closure did not resolve the issue (do not enter real personal data)</label>
+          <textarea id="appeal-note" rows="3" required placeholder="Example: Account remains frozen after identity documents were uploaded; previous closure gave generic policy text without timeline."></textarea>
+        </div>
+        <div>
+          <button type="submit">Submit Traceable Appeal (Simulated)</button>
+        </div>
+      </form>
+
+      <div id="trace-output" class="trace-card" hidden>
+        <strong>Concern Recorded (Simulated Browser Trace)</strong>
+        <div id="trace-meta" style="margin-top:0.35rem;"></div>
+        <div class="status-steps" id="status-steps">
+          <span class="step active" id="st-1">1. Logged &amp; Trace ID Issued</span>
+          <span class="step" id="st-2">2. Escalation Lead Review</span>
+          <span class="step" id="st-3">3. Ops Head Audit &amp; Outcome</span>
+        </div>
+        <button type="button" id="advance-status-btn" style="margin-top:0.4rem; font-size:0.85rem;">Simulate Next Review Stage →</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let cachedSummary = null;
+
+    function renderTable(sliceKey) {
+      const tbody = document.getElementById("slice-tbody");
+      if (!cachedSummary || !cachedSummary[sliceKey]) {
+        tbody.innerHTML = '<tr><td colspan="6">Unable to load slice data.</td></tr>';
+        return;
+      }
+      const rows = cachedSummary[sliceKey];
+      tbody.innerHTML = rows.map(r => {
+        if (r.suppressed || r.n < 3) {
+          return `<tr>
+            <td>${r.group}</td>
+            <td colspan="5"><em>Suppressed for privacy (fewer than 3 records)</em></td>
+          </tr>`;
+        }
+        return `<tr>
+          <td><strong>${r.group}</strong></td>
+          <td>${Number(r.n).toLocaleString()}</td>
+          <td>${r.timely_pct.toFixed(2)}%</td>
+          <td>${r.untimely_n !== undefined ? Number(r.untimely_n).toLocaleString() : "—"}</td>
+          <td>${r.closed_with_explanation_pct.toFixed(2)}%</td>
+          <td>${r.any_relief_pct.toFixed(2)}%</td>
+        </tr>`;
+      }).join("");
+    }
+
+    fetch("summary.json")
+      .then(res => res.json())
+      .then(data => {
+        cachedSummary = data;
+        const hh = data.by_harm_tier[0];
+        document.getElementById("hidden-headline").textContent =
+          `${hh.closed_with_explanation_pct.toFixed(2)}% closed with explanation only (${hh.closed_with_explanation_n.toLocaleString()} / ${hh.n.toLocaleString()} high-harm cases)`;
+        renderTable("by_harm_tier");
+      })
+      .catch(() => {
+        document.getElementById("slice-tbody").innerHTML =
+          '<tr><td colspan="6">Serve via HTTP/GitHub Pages so fetch("summary.json") can load.</td></tr>';
+      });
+
+    document.getElementById("slice-select").addEventListener("change", (e) => {
+      renderTable(e.target.value);
+    });
+
+    let currentStage = 1;
+    document.getElementById("appeal-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const issue = document.getElementById("dispute-type").value;
+      const tag = document.getElementById("tag-flag").value;
+      const traceId = "TRC-" + new Date().toISOString().slice(0,10).replace(/-/g,"") + "-" + Math.floor(1000 + Math.random() * 9000);
+      const ts = new Date().toLocaleString();
+      currentStage = 1;
+      document.getElementById("st-1").classList.add("active");
+      document.getElementById("st-2").classList.remove("active");
+      document.getElementById("st-3").classList.remove("active");
+      document.getElementById("trace-meta").innerHTML =
+        `<strong>Trace ID:</strong> <code>${traceId}</code> · <strong>Timestamp:</strong> ${ts}<br />` +
+        `<strong>Visible To:</strong> Consumer (via Trace ID), Escalation Lead, Head of Customer Operations (bypasses original team lead)<br />` +
+        `<strong>Category:</strong> ${issue} (${tag})`;
+      document.getElementById("trace-output").hidden = false;
+    });
+
+    document.getElementById("advance-status-btn").addEventListener("click", () => {
+      if (currentStage === 1) {
+        currentStage = 2;
+        document.getElementById("st-2").classList.add("active");
+      } else if (currentStage === 2) {
+        currentStage = 3;
+        document.getElementById("st-3").classList.add("active");
+      }
+    });
+  </script>
+</body>
+</html>
