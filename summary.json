@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "firm_framing": "Typical US digital-wallet and money-transfer operator (unnamed; CFPB figures cover complaints across firms)",
+    "decision_owner": "Head of Customer Operations",
+    "decision": "Replace frontline agents' inferred average-handling-time closure target with a substantive-resolution and escalation-quality metric for high-harm issues and Older American/Servicemember tags.",
+    "source_file": "complaints-2026-12-08_20_02.csv",
+    "publisher": "Consumer Financial Protection Bureau (CFPB)",
+    "licence_note": "All complaint data we publish is freely available for anyone to use, analyze, and build on (CFPB Consumer Complaint Database page)",
+    "downloaded_date": "2026-12-08",
+    "period": "2025-01-01 to 2025-12-31",
+    "total_rows": 84619,
+    "total_columns": 15,
+    "privacy_rule": "Subgroups with n < 3 records are suppressed; CFPB has no consumer ID so one person may file multiple complaints; no narrative text displayed.",
+    "proxies": {
+      "closure_without_relief": "Company response to consumer == 'Closed with explanation' (narrative text is not included in this 15-column export)",
+      "high_harm_issues": [
+        "Unauthorized transactions or other transaction problem",
+        "Fraud or scam",
+        "Trouble accessing funds in your mobile or digital wallet"
+      ],
+      "older_american_tag": "Tags contains 'Older American'",
+      "servicemember_tag": "Tags contains 'Servicemember'"
+    }
+  },
+  "overall": {
+    "group": "All 2025 Money transfer, virtual currency, or money service complaints",
+    "n": 84619,
+    "suppressed": false,
+    "timely_n": 83591,
+    "timely_pct": 98.79,
+    "untimely_n": 1028,
+    "untimely_pct": 1.21,
+    "closed_with_explanation_n": 81172,
+    "closed_with_explanation_pct": 95.93,
+    "any_relief_n": 3103,
+    "any_relief_pct": 3.67
+  },
+  "by_harm_tier": [
+    {
+      "group": "High-harm issues (Unauthorized, Fraud/scam, Wallet fund access)",
+      "n": 19975,
+      "suppressed": false,
+      "timely_n": 19443,
+      "timely_pct": 97.34,
+      "untimely_n": 532,
+      "untimely_pct": 2.66,
+      "closed_with_explanation_n": 18156,
+      "closed_with_explanation_pct": 90.89,
+      "monetary_relief_n": 1015,
+      "monetary_relief_pct": 5.08,
+      "any_relief_n": 1774,
+      "any_relief_pct": 8.88
+    },
+    {
+      "group": "All other issues",
+      "n": 64644,
+      "suppressed": false,
+      "timely_n": 64148,
+      "timely_pct": 99.23,
+      "untimely_n": 496,
+      "untimely_pct": 0.77,
+      "closed_with_explanation_n": 63016,
+      "closed_with_explanation_pct": 97.48,
+      "monetary_relief_n": 1021,
+      "monetary_relief_pct": 1.58,
+      "any_relief_n": 1564,
+      "any_relief_pct": 2.42
+    }
+  ],
+  "by_high_harm_issue": [
+    {
+      "group": "Fraud or scam",
+      "n": 11179,
+      "suppressed": false,
+      "timely_pct": 97.57,
+      "untimely_n": 272,
+      "untimely_pct": 2.43,
+      "closed_with_explanation_n": 10349,
+      "closed_with_explanation_pct": 92.58,
+      "monetary_relief_pct": 4.86,
+      "any_relief_pct": 7.11
+    },
+    {
+      "group": "Unauthorized transactions or other transaction problem",
+      "n": 5758,
+      "suppressed": false,
+      "timely_pct": 97.57,
+      "untimely_n": 140,
+      "untimely_pct": 2.43,
+      "closed_with_explanation_n": 5184,
+      "closed_with_explanation_pct": 90.03,
+      "monetary_relief_pct": 6.72,
+      "any_relief_pct": 9.93
+    },
+    {
+      "group": "Trouble accessing funds in your mobile or digital wallet",
+      "n": 3038,
+      "suppressed": false,
+      "timely_pct": 96.05,
+      "untimely_n": 120,
+      "untimely_pct": 3.95,
+      "closed_with_explanation_n": 2621,
+      "closed_with_explanation_pct": 86.27,
+      "monetary_relief_pct": 2.8,
+      "any_relief_pct": 13.4
+    }
+  ],
+  "by_tag": [
+    {
+      "group": "No tag",
+      "n": 78071,
+      "suppressed": false,
+      "timely_pct": 98.84,
+      "untimely_n": 907,
+      "closed_with_explanation_pct": 96.31,
+      "monetary_relief_pct": 2.17,
+      "any_relief_pct": 3.58
+    },
+    {
+      "group": "Older American",
+      "n": 1895,
+      "suppressed": false,
+      "timely_pct": 97.63,
+      "untimely_n": 45,
+      "closed_with_explanation_pct": 87.28,
+      "monetary_relief_pct": 8.07,
+      "any_relief_pct": 12.3
+    },
+    {
+      "group": "Servicemember",
+      "n": 4218,
+      "suppressed": false,
+      "timely_pct": 98.55,
+      "untimely_n": 61,
+      "closed_with_explanation_pct": 93.81,
+      "monetary_relief_pct": 3.49,
+      "any_relief_pct": 5.93
+    },
+    {
+      "group": "Older American, Servicemember",
+      "n": 435,
+      "suppressed": false,
+      "timely_pct": 96.55,
+      "untimely_n": 15,
+      "closed_with_explanation_pct": 85.75,
+      "monetary_relief_pct": 9.89,
+      "any_relief_pct": 14.02
+    }
+  ],
+  "privacy_test_slices": [
+    {
+      "group": "Sample micro-slice (<3 records)",
+      "n": 2,
+      "suppressed": true
+    }
+  ]
+}
